@@ -1,0 +1,590 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap');
+
+/* team pass project - football field with trait buttons */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --field-green: #1b5e20;
+  --field-stripe: rgba(255, 255, 255, 0.04);
+  --white-line: rgba(255, 255, 255, 0.65);
+  --goal-net: rgba(255, 255, 255, 0.12);
+  --goal-post: #fafafa;
+  --ball-white: #f5f5f5;
+  --ball-dark: #1a1a1a;
+  --btn-bg: rgba(255, 255, 255, 0.95);
+  --btn-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  --btn-hover: rgba(255, 255, 255, 1);
+  --font: 'Outfit', system-ui, sans-serif;
+  background-color: var(--field-green);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  background: var(--field-green);
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-shell {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app-shell * {
+  box-sizing: border-box;
+}
+
+.field {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 100vh;
+  max-height: 700px;
+  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 50%, #145214 100%);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.stripes {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 60px,
+    var(--field-stripe) 60px,
+    var(--field-stripe) 120px
+  );
+  pointer-events: none;
+}
+
+.field::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 3px solid var(--white-line);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.field::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  bottom: 20px;
+  width: 0;
+  border-left: 3px solid var(--white-line);
+  pointer-events: none;
+}
+
+.center-circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid var(--white-line);
+  pointer-events: none;
+}
+
+.goal {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 200px;
+  cursor: pointer;
+}
+
+.goal-left {
+  left: 16px;
+}
+
+.goal-right {
+  right: 16px;
+}
+
+.goal-left.has-ball .goal-frame,
+.goal-right.has-ball .goal-frame {
+  box-shadow:
+    0 0 0 2px rgba(255, 235, 59, 0.9),
+    0 0 16px rgba(255, 235, 59, 0.35),
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: box-shadow 0.25s ease;
+}
+
+.goal-frame {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--goal-post);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.goal-net {
+  position: absolute;
+  inset: 4px;
+  border-radius: 1px;
+  background:
+    linear-gradient(90deg, var(--goal-net) 0%, transparent 1px),
+    linear-gradient(0deg, var(--goal-net) 0%, transparent 1px);
+  background-size: 10px 10px;
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.goal-line {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 3px;
+  background: var(--white-line);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.goal-left .goal-line {
+  left: 100%;
+  margin-left: 4px;
+  transform: translateY(-50%);
+}
+
+.goal-right .goal-line {
+  right: 100%;
+  margin-right: 4px;
+  left: auto;
+  transform: translateY(-50%);
+}
+
+.traits-display {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 16px;
+  width: 140px;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  text-align: right;
+}
+
+.traits-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+.traits-list {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.8;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 60px;
+}
+
+.trait-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  animation: traitPopIn 0.4s ease forwards;
+}
+
+.traits-summary {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 235, 59, 0.95);
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.4s ease, max-height 0.3s ease;
+}
+
+.traits-summary.visible {
+  opacity: 1;
+  max-height: 24px;
+}
+
+.traits-display.all-in .traits-label {
+  color: rgba(255, 235, 59, 0.95);
+}
+
+.traits-display.all-in {
+  border-color: rgba(255, 235, 59, 0.35);
+  box-shadow: 0 0 16px rgba(255, 235, 59, 0.15);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes traitPopIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes traitJustScored {
+  from { opacity: 0; transform: translateX(-12px) scale(0.85); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.trait-btn {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 78px;
+  padding: 0 0 4px 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+  line-height: 1.2;
+  transition: left 0.7s ease-out, top 0.7s ease-out, transform 0.2s ease, filter 0.2s ease;
+  z-index: 5;
+}
+
+.trait-btn:hover { transform: translate(-50%, -50%) scale(1.08); filter: brightness(1.05); }
+.trait-btn:active { transform: translate(-50%, -50%) scale(0.98); }
+.trait-btn.receiving { animation: receivePulse 0.5s ease; }
+.trait-btn.passing { animation: passPulse 0.4s ease; }
+
+.trait-icon {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.trait-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trait-icon-fallback {
+  font-size: 28px;
+}
+
+.trait-btn.passed .trait-text {
+  visibility: hidden;
+  opacity: 0;
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, width 0.25s ease, min-width 0.25s ease, visibility 0.25s ease;
+}
+
+@keyframes receivePulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.12); }
+}
+
+@keyframes passPulse {
+  0% { transform: translate(-50%, -50%) scale(1.08); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.trait-btn.has-ball .trait-icon {
+  box-shadow: 0 0 0 4px rgba(255, 235, 59, 0.85), 0 0 24px rgba(255, 235, 59, 0.35), 0 4px 16px rgba(0, 0, 0, 0.25);
+  animation: hasBallPulseIcon 1.5s ease-in-out infinite;
+}
+
+@keyframes hasBallPulseIcon {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(255, 235, 59, 0.85), 0 0 24px rgba(255, 235, 59, 0.35), 0 4px 16px rgba(0, 0, 0, 0.25); }
+  50% { box-shadow: 0 0 0 5px rgba(255, 235, 59, 0.7), 0 0 28px rgba(255, 235, 59, 0.5), 0 4px 16px rgba(0, 0, 0, 0.25); }
+}
+
+#btn1 { left: 20%;  top: 36%; transform: translate(-50%, -50%); }
+#btn2 { left: 38%;  top: 54%; transform: translate(-50%, -50%); }
+#btn3 { left: 54%;  top: 36%; transform: translate(-50%, -50%); }
+#btn4 { left: 68%;  top: 54%; transform: translate(-50%, -50%); }
+
+.field.celebrating #btn1 { left: 46%; top: 48%; }
+.field.celebrating #btn2 { left: 54%; top: 48%; }
+.field.celebrating #btn3 { left: 46%; top: 52%; }
+.field.celebrating #btn4 { left: 54%; top: 52%; }
+
+.field.celebrating .trait-btn {
+  animation: buttonJump 0.55s ease-in-out 4;
+  pointer-events: none;
+}
+
+@keyframes buttonJump {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-22px); }
+}
+
+.trait-btn:hover { transform: translate(-50%, -50%) scale(1.08); }
+.trait-btn:active { transform: translate(-50%, -50%) scale(0.98); }
+.trait-btn.receiving { transform: translate(-50%, -50%) scale(1.12); }
+.trait-btn.passing { transform: translate(-50%, -50%) scale(1); }
+
+.ball-wrapper {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.ball-wrapper.spawn .ball-glow { animation: spawnGlow 0.8s ease-out forwards; }
+.ball-wrapper.spawn .ball-spawn-particles { animation: spawnParticles 0.8s ease-out forwards; }
+.ball-wrapper.spawn .ball {
+  animation: spawnBall 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.ball-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, rgba(255, 235, 59, 0.2) 40%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ball-spawn-particles {
+  position: absolute;
+  inset: -20px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ball-spawn-particles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: 50%;
+  top: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.ball {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  left: 50%;
+  top: 50%;
+  margin-left: -24px;
+  margin-top: -24px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ball-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.ball.in-flight { animation: ballSpin 0.5s linear infinite; }
+
+@keyframes spawnGlow {
+  0% { opacity: 0; transform: scale(0.5); }
+  40% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes spawnParticles {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes spawnBall {
+  0% { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ballSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.trait-fly {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.trait-fly.flying {
+  animation: flyToGoal 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes flyToGoal {
+  0% {
+    opacity: 0;
+    left: var(--start-x, 50%);
+    top: var(--start-y, 50%);
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  85% {
+    opacity: 1;
+    left: var(--end-x, 80%);
+    top: var(--end-y, 50%);
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    left: var(--end-x, 80%);
+    top: var(--end-y, 50%);
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+.celebration {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.35s;
+}
+
+.celebration.active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
+}
+
+.celebration-text {
+  display: block;
+  padding: 0.25em 0.5em;
+  font-family: var(--font);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 800;
+  color: #fff;
+  text-shadow:
+    0 0 20px rgba(255, 235, 59, 0.9),
+    0 0 40px rgba(255, 193, 7, 0.6),
+    0 4px 0 rgba(0, 0, 0, 0.5),
+    0 6px 24px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.08em;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  transform-origin: center;
+}
+
+.celebration.active .celebration-text {
+  animation: celebrationPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes celebrationPop {
+  0% { opacity: 0; transform: scale(0.4); }
+  70% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.celebration-particles {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.celebration-particles span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: celebrationBurst 1.2s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes celebrationBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--dx, 0)),
+      calc(-50% + var(--dy, 0))
+    ) scale(0);
+  }
+}
